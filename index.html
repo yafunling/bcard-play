@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>唬爛王 ｜ 四人、六人與八人牌桌</title>
+<link rel="stylesheet" href="table.css">
+<body>
+<div id="welcome" role="main" aria-labelledby="welcome-title">
+ <div class="invitation">
+  <div class="cast" aria-hidden="true">
+   <span class="art" style="--col:50%;--row:0%"></span>
+   <span class="art" style="--col:100%;--row:100%"></span>
+   <span class="art" style="--col:0%;--row:0%"></span>
+   <i>✦</i><i>✦</i><i>✦</i>
+  </div>
+  <div class="intro">
+   <div class="guest-list">單人遊戲　✦　<span id="guest-count">四人牌桌</span></div>
+   <h1 id="welcome-title">唬爛王</h1>
+   <p>說真話靠記性，唬爛靠演技！</p>
+   <div class="prologue">
+    <p>整桌只有一張國王牌。</p>
+    <p>你還沒開口，已經有三個國王了。</p>
+    <p><strong>今晚，誰才是唬爛王？</strong></p>
+    <button id="opening-music" title="Board Game Opening" aria-pressed="false">播放片頭曲</button>
+   </div>
+   <p class="goal">每人從 6 枚起，先集滿 <b>13 枚</b> 就贏！<br><span id="goal-rule"></span></p>
+   <div id="scenario"><label>人數 <select id="players"><option value="4">4 人</option><option value="6">6 人</option><option value="8">8 人</option></select></label> <label>遊戲模式 <select id="side"><option value="A">簡單</option><option value="B">唬爛</option></select></label>
+   <div id="preview"></div></div>
+   <button id="start">開始遊戲</button>
+   <div class="home-links"><button id="tutorial">互動教學</button><button id="gallery">新職業預覽</button></div>
+  </div>
+ </div>
+</div>
+<header><h1>唬爛王</h1><span id="turn"></span><button id="settings" aria-controls="controls" aria-expanded="false">設定</button><nav id="controls">
+<div class="music-controls"><button id="music" title="Deceptive Moves" aria-pressed="true">♫ 音樂 開</button><input id="volume" type="range" min="0" max="100" value="32" aria-label="音樂音量"></div>
+<button id="speed">速度 1×</button><button id="sound">音效 開</button><button id="voice" aria-pressed="true">語音 開</button><button id="styles">個性 隱藏</button><button id="help">玩法</button><button id="reset">重新開局</button>
+<button id="toggle-info" aria-controls="info" aria-expanded="true">收起資訊欄</button></nav></header>
+<main><section><div id="felt"></div><div id="panel" aria-live="polite"></div></section>
+<aside id="info" aria-label="牌桌資訊"><h2>面具能力</h2><div id="legend"></div><h2>本回合</h2><div id="details"></div><h2>最近五筆</h2><div id="log"></div></aside></main>
+<dialog><h2 id="title"></h2><div id="body"></div><footer><button id="close">返回牌桌</button><button id="confirm" class="gold">重新開局</button></footer></dialog>
+<script src="game.js"></script><script src="brain.js"></script><script src="match.js"></script><script src="portraits.js"></script><script src="payment.js"></script><script src="extras.js"></script><script src="effects.js"></script><script src="roles.js"></script><script src="sfx.js"></script><script src="assets/voices.js"></script><script src="dialogue.js"></script><script src="festival.js"></script><script src="table.js"></script>
+<script src="tutorial.js"></script><script src="curtain.js"></script><script src="assets/deceptive-moves.js"></script><script src="assets/board-game-opening.js"></script><script src="music.js"></script>
+<script src="assets/intro.js"></script><script src="narration.js"></script>
+</html>
