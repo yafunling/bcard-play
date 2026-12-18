@@ -1,0 +1,27 @@
+.net{max-width:920px;text-align:center;background:radial-gradient(ellipse at top,#671c38db,#170f1af5 75%),url(assets/velvet.png) center/cover fixed;padding:2vh 14px 36px}
+.net h1{font:900 clamp(32px,5vw,52px) serif;letter-spacing:.16em;color:var(--gold);margin:0;text-shadow:0 4px #561221}
+.kicker{font-size:13px;color:#edcf98;margin:8px 0 18px}
+#room{background:#1a1520e8;border:4px double #be9257;border-radius:22px;padding:clamp(12px,3vw,30px);box-shadow:0 18px 60px #08020880}
+.net h2{color:var(--gold);margin:0 0 10px;font-size:21px}
+.net a,.net b,.net summary{color:var(--gold)}
+.net button,.net input,.net select{font:inherit;padding:10px 14px;border-radius:9px;margin:4px;border:1px solid #af935b;background:#372436;color:#fff3dc;max-width:96%}
+.net button:hover{background:#673249}
+.net button:first-child{background:linear-gradient(#ffe5a4,#d49b49);color:#301621;font-weight:bold}
+.net input{text-align:center;background:#110e17}
+.net form{margin:12px auto;max-width:440px}
+.net form input{width:88%}
+.net form button{width:88%}
+.net hr{border:0;border-top:1px solid #96764e66;margin:18px}
+.tiles{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:8px;margin:15px auto}
+.tiles>div{border:1px solid #94714a77;border-radius:12px;background:#352032;padding:9px 3px;overflow-wrap:anywhere}
+.tiles .mine{border-color:#86e5cf;color:#92f4d5}
+.tiles .moving{box-shadow:inset 0 0 18px #e3b34666;outline:2px solid #ffda7e}
+.net .art,.hiddenCard{width:clamp(54px,12vh,110px);max-width:90%;border:1px solid #dcb977;border-radius:9px;margin:6px auto;display:block;aspect-ratio:1}
+.hiddenCard{background:url(assets/back.png) center/cover}
+.net details{text-align:left;padding:12px;border-top:1px solid #92744b55;line-height:1.9}
+.net summary{cursor:pointer}
+.net small{display:block;color:#dcc7ac}
+#notice,.warning{color:#ffb2a5}
+#notice:empty{display:none}
+#choices{margin:14px 0}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,1fr);gap:5px}.net .art,.hiddenCard{width:55px}.tiles>div{padding:4px}.net h2{font-size:17px}.net{font-size:14px}}

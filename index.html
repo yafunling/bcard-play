@@ -27,7 +27,8 @@
    <div id="scenario"><label>人數 <select id="players"><option value="4">4 人</option><option value="6">6 人</option><option value="8">8 人</option></select></label> <label>遊戲模式 <select id="side"><option value="A">簡單</option><option value="B">唬爛</option></select></label>
    <div id="preview"></div></div>
    <button id="start">開始遊戲</button>
-   <div class="home-links"><button id="tutorial">互動教學</button><button id="gallery">新職業預覽</button></div>
+   <div class="home-links"><button id="multiplayer" hidden onclick="location.href='online.html'">多人連線</button><button id="tutorial">互動教學</button><button id="gallery">新職業預覽</button></div>
+   <script>if(/^https?:$/.test(location.protocol))document.getElementById('multiplayer').hidden=false</script>
   </div>
  </div>
 </div>
