@@ -134,7 +134,7 @@
  const scene=new MutationObserver(unlock)
  scene.observe(document.body,{childList:true})
  scene.observe(document.getElementById('welcome'),{childList:true})
- document.addEventListener('narrating',e=>{duck=e.detail ? .16 : 1;mix()})
+
  document.addEventListener('visibilitychange',mix)
  // Follow actual overlays so skipping an effect or starting a new game restores the mix.
  const felt=document.getElementById('felt')

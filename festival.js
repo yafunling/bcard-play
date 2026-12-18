@@ -25,7 +25,7 @@ function festival(seed,options,testing=false){
   const k=Ball.view(state,0).actor
   if(k<0)return play(state.rev,-1,'next')
   const id=state.ids[k]
-  if(!testing&&id===0)return false
+  if((options?.humans??(testing?[]:[0])).includes(id))return false
   return play(state.rev,k,...decideGuest(read(id),memories[id],rng))
  }
  return {read,play,auto,setShow:value=>state.show=value,...testing?{state,memories}:{}}

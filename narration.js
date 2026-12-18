@@ -1,42 +1,21 @@
 'use strict'
 const Narration=(()=>{
  const lines=[...document.querySelectorAll('.prologue p')]
- const audio=new Audio(introTrack.src)
- let run=0,timers=[]
- function reveal(time){
-  lines.forEach((line,i)=>line.classList.toggle('lit',time>=introTrack.cues[i]))
- }
- function mix(active){
-  document.dispatchEvent(new CustomEvent('narrating',{detail:active}))
- }
+ const delays=[0,3887,8819]
+ let timers=[]
  function stop(){
-  run++
   timers.forEach(clearTimeout)
   timers=[]
-  audio.pause()
-  mix(false)
-  reveal(Infinity)
+  lines.forEach(line=>line.classList.add('lit'))
  }
  function start(){
   stop()
-  const id=run
-  reveal(0)
-  function silent(){
-   if(id!==run)return
-   timers=introTrack.cues.slice(1).map(t=>setTimeout(()=>reveal(t),t*1000))
-  }
-  if(document.getElementById('voice').getAttribute('aria-pressed')==='false'){
-   silent()
-   return
-  }
-  audio.currentTime=0
-  audio.play().then(()=>{
-   if(id!==run)return
-   mix(true)
-  }).catch(silent)
+  lines.forEach((line,i)=>{
+   if(!i)return
+   line.classList.remove('lit')
+   timers.push(setTimeout(()=>line.classList.add('lit'),delays[i]))
+  })
  }
- audio.ontimeupdate=()=>{if(!audio.paused)reveal(audio.currentTime)}
- audio.onended=stop
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
  return {start,stop}
 })()

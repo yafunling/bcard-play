@@ -69,8 +69,9 @@ function start(seed,options={}){
  const cards=options.cards?.slice()??shuffle(pool,r)
  if(cards.length!==pool.length||pool.some(m=>cards.filter(x=>x===m).length!==pool.filter(x=>x===m).length))throw Error('配牌不符場景')
  const first=options.first??Math.floor(r()*n)
- return {n,side,pool,seats,ids:seats.slice(),names:people.slice(0,n).concat(names.slice(4,4+pool.length-n)),shown:[],owners:[],cards,first,i:first,c:options.c?.slice()??seats.map(()=>6),court:options.court??0,
- styles:options.styles??[null,...shuffle(seats.slice(1).map(k=>(k-1)%3),r)],show:!!options.show,
+ const labels=options.labels??people.slice(0,n)
+ return {n,side,pool,seats,ids:seats.slice(),names:labels.concat(names.slice(4,4+pool.length-n)),shown:[],owners:[],cards,first,i:first,c:options.c?.slice()??seats.map(()=>6),court:options.court??0,
+ styles:options.styles?.slice()??[null,...shuffle(seats.slice(1).map(k=>(k-1)%3),r)],show:!!options.show,
  turn:0,opening:0,step:'deal',rev:0,banned:false,claims:[],log:[],details:[],history:[],bluffs:seats.map(()=>0)}
 }
 function actor(s){

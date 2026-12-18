@@ -53,7 +53,7 @@ function legend(){
   $('body').insertAdjacentHTML('afterbegin',icon(k))
  })
 }
-let game,timer,speed=1,show=false,menu='',chosen=-1,previous,cutRev,cuts=[]
+let game,timer,speed=1,show=false,menu='',chosen=-1,previous,cutRev,cuts=[],network
 const tone=SFX.play
 const welcome=$('welcome')
 document.addEventListener('click',SFX.unlock,{once:true})
@@ -73,7 +73,7 @@ function fresh(){
  document.body.dataset.players=n
  pool=[...new Set(Ball.deck(n,sidePicker.value))]
  legend()
- game=n>=6?festival(crypto.getRandomValues(new Uint32Array(1))[0],{n,side:sidePicker.value,show}):sidePicker.value==='A'?match(crypto.getRandomValues(new Uint32Array(1))[0],{show}):match(crypto.getRandomValues(new Uint32Array(1))[0],{show,side:'B'})
+ game=network||(n>=6?festival(crypto.getRandomValues(new Uint32Array(1))[0],{n,side:sidePicker.value,show}):sidePicker.value==='A'?match(crypto.getRandomValues(new Uint32Array(1))[0],{show}):match(crypto.getRandomValues(new Uint32Array(1))[0],{show,side:'B'}))
  names=game.read().names
  previous=null;cutRev=null;responseRev=null;cuts=[];menu='';chosen=-1;render()
 }
@@ -224,8 +224,9 @@ function standings(v,celebrate=false){
   SFX.stop()
   Effects.victory($('felt'),w,0,tone,v)
  }
- $('again').onclick=fresh
- $('home').onclick=home
+ $('again').onclick=network?()=>network.send('again'):fresh
+ $('home').onclick=network?()=>network.send('leave'):home
+ if(network?.ready())$('again').disabled=true
 }
 let pressure=0,heartbeat
 function sprint(level){
@@ -267,7 +268,7 @@ function render(){
  clearTimeout(timer)
  const v=game.read(),{step,i,m,actor,faces,c,turn,rev,claims}=v
  names=v.names
- const me=v.ids.indexOf(0)
+ const me=v.ids.indexOf(network?.id??0)
  if(v.end){lockTable(true);sprint(0)}
  else lockTable(false)
  const phase=timedStep(v)
@@ -278,6 +279,7 @@ function render(){
  }
  function select(mode,k=-1){menu=mode;chosen=k;render()}
  const changed=previous?.rev!==rev
+ if(network&&previous&&rev>previous.rev+1){previous=null;cuts=[]}
  const judgeEvent=changed&&Effects.judgeEvent(previous,v)
  const ruling=judgeEvent?.judge==='award'?judgeEvent:null
  const roleEvent=changed&&Roles.bEvent(previous,v)
@@ -323,7 +325,7 @@ function render(){
  function seat(k){
   const face=faces[k],held=menu==='swap'&&chosen>=0&&(k===me||k===chosen)
   const active=i===k&&!v.end,ok=selectable(k),tag=ok?'button':'div'
-  const label=names[k]+(v.styles?.[k]!=null?' · '+['謹慎','均衡','冒險'][v.styles[k]]:'')
+  const label=names[k]+(network&&k===me?'（你）':'')+(v.styles?.[k]!=null?' · '+['謹慎','均衡','冒險'][v.styles[k]]:'')
   return '<div data-person="'+names[k]+'" class="'+(k<v.n?'seat s'+k+(k===me?' human-seat':''):'')+(active?' active':'')+'"><div class="label'+(ok?' pick':'')+'">'+label+(active?' <span>· 行動中</span>':'')+'</div><'+tag+' aria-label="'+names[k]+'" data-id="'+k+'" class="card '+(held?'':face===null?'back':changed?'flip':'')+'" style="--color:'+palette[Ball.artIndex(face)]+'">'+(held?'已拿起':face===null?'':icon(face)+masks[face])+'</'+tag+'>'+(k<v.n?'<b class="coin">'+c[k]+'</b>':'')+'</div>'
  }
  $('turn').textContent=(v.n>=6?v.n+' 人 · ':'')+modeName()+' · '+(v.end?'終局':turn?'第 '+turn+' 回合':'開場 '+(step==='deal'?'記牌':(v.opening+1)+' / 4'))+'　·　'+names[i]+(turn?'的回合':step==='deal'?'先手':'盲換')
@@ -390,7 +392,9 @@ function render(){
  }
  const back=()=>button('返回',()=>select(''))
  let wait=0
- if(step==='deal'){
+ if(network&&['deal','display','reveal','peek','check'].includes(step)&&!network.pending()){
+  prompt(step==='peek'&&i!==me?names[i]+'正在查看自己的牌':step==='display'&&v.target===me?'其他人正在看你的面具':'已蓋牌',network.waiting())
+ }else if(step==='deal'){
   prompt(v.n===8?'記住八張面具':'記住六張面具',(limit?limit+' 秒後自動蓋牌。':'')+(v.n>=6?'沒有中央牌，前四位盲換，第五位先行。':'每人起始 6 枚，先達 13 枚獲勝。')+'由'+names[i]+'開始盲換。')
   button('記好了，蓋牌',next,true)
  }else if(step==='end'){
@@ -467,7 +471,7 @@ function render(){
   }else if(step==='result'&&m===10&&v.pair){
    prompt('間諜　'+v.pair.map(k=>names[k]).join(' 與 '),'只有間諜知道兩張牌是否交換。')
   }else if(step==='result'&&m===6&&v.owner!==undefined){
-   const farmers=changed?c.map((_,k)=>k).filter(k=>c[k]>previous.c[k]):[]
+   const farmers=changed&&previous?c.map((_,k)=>k).filter(k=>c[k]>previous.c[k]):[]
    for(const k of farmers)$('felt').querySelector('.s'+k).classList.add('farmer-seat')
    prompt('農民收成',farmers.length===2?farmers.map(k=>names[k]).join('和')+'都驗明是農民，各拿 2 枚。':v.details.at(-1))
   }else if(royal){
@@ -501,7 +505,7 @@ function render(){
    prompt('女巫交換金幣　'+names[a]+' ⇄ '+names[b],
     names[a]+' '+c[b]+' → '+c[a]+' 枚　｜　'+names[b]+' '+c[a]+' → '+c[b]+' 枚')
   }else prompt(step==='done'?'罰款結算':'能力結算',v.details.at(-1))
-  if(v.finesPending)button('結算罰款',next,true)
+  if(v.finesPending&&!network)button('結算罰款',next,true)
   else wait=Math.max(wait,1650)
  }else if(step==='respond'){
   prompt(names[i]+'宣布'+masks[m]+'　·　輪到'+names[actor]+'回應',v.details.join(' → '))
@@ -568,7 +572,7 @@ function render(){
   clock??={phase,turn,deadline:performance.now()+limit*1000+payment}
   tick()
  }
- if(wait)timer=setTimeout(()=>{if(game.auto())render()},Math.max(payment,wait/speed))
+ if(wait&&!network)timer=setTimeout(()=>{if(game.auto())render()},Math.max(payment,wait/speed))
 }
 function preview(){
  const cards=Ball.deck(Number(players.value),sidePicker.value)
@@ -596,6 +600,27 @@ function beginBall(){
  playCurtain(tone,()=>$('panel').querySelector('button')?.focus({preventScroll:true}))
 }
 $('start').onclick=beginBall
+document.addEventListener('ball-room',e=>{
+ const session=e.detail
+ if(!session){
+  if(network){
+   network=null
+   $('styles').hidden=$('reset').hidden=false
+   home();preview()
+  }
+  return
+ }
+ if(!network){
+  network=session
+  players.value=session.read().n
+  sidePicker.value=session.read().side
+  $('styles').hidden=$('reset').hidden=true
+  beginBall()
+ }else{
+  menu='';chosen=-1;cuts=[]
+  render()
+ }
+})
 $('tutorial').onclick=()=>{
  Narration.stop()
  teachBall(welcome,icon,tone,beginBall,sidePicker.value,modeName())

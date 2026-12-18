@@ -799,6 +799,29 @@ main:has(.response-call) #panel .actions button{animation:response-glow .56s eas
 .home-links{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
 #gallery{margin-top:17px;padding:7px 18px;border-radius:24px;color:#721438;background:#ffe8cf;border:1px solid #a5405b;font-size:clamp(17px,1.45vw,21px)}
 .home-links #tutorial{margin-inline:0}
+#party{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin:12px auto 16px;padding:12px 8px;border-radius:17px;color:#fff2cb;background:linear-gradient(110deg,#641639,#952449 60%,#731b3d);box-shadow:inset 0 0 0 2px #fff0ba,0 0 0 1px #a86635,0 5px 14px #84203e33;font-size:18px;text-shadow:none}
+#party strong{letter-spacing:.1em}
+#party button{padding:7px 14px;border:1px solid #ffe4a9;border-radius:22px;font-weight:bold;font-size:16px;color:#671338;background:#fff0d3}
+#party #join-table{background:#761837;color:#ffeaba}
+#party button:hover{filter:brightness(1.15)}
+@media(min-width:801px) and (max-height:900px){
+ #welcome:has(#party){padding-block:4vh}
+ .intro:has(#party){font-size:clamp(16px,2.4vh,21px)}
+ .intro:has(#party) #welcome-title{font-size:clamp(40px,7vh,62px)}
+ .intro:has(#party) p{margin-bottom:.55em}
+ .intro:has(#party) .prologue{line-height:1.55}
+}
+#lobby{width:min(420px,94vw);padding:24px;color:#ffefd6;text-align:center;border:3px double #f6cd79;background:linear-gradient(135deg,#591330,#251523 75%);box-shadow:0 20px 80px #1d001a99}
+#lobby h2{margin:0 0 16px}
+#lobby label,#lobby li{display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:8px}
+#lobby ol{padding:0;margin:12px auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#lobby li{margin:0;display:block;overflow-wrap:anywhere;font-size:14px;border-radius:8px;padding:8px;background:#ffffff10}
+#lobby input,#lobby select{width:70%;font:inherit;color:#54142d;background:#fff4de;border:1px solid #cd8d4d;border-radius:8px;padding:9px}
+#lobby footer{margin-top:16px;justify-content:center}
+#room-error{color:#ffb796;margin-top:8px}
+#connection{position:fixed;bottom:5px;right:8px;z-index:90;pointer-events:none;font-size:12px;color:#ffe2a2;padding:3px 10px;border-radius:14px;background:#321427ed}
+#styles[hidden],#reset[hidden],#connection[hidden]{display:none}
+@media(max-width:500px){#party{gap:7px;font-size:15px}#party button{font-size:14px;padding:7px 10px}}
 #scenario label{display:inline-block}
 #welcome:has(#extras){padding:2vh 3vw}
 #extras{width:min(100%,970px);border-radius:24px;padding:clamp(12px,2vw,26px);background:linear-gradient(130deg,#591937,#241227);color:#ffeeda;box-shadow:0 12px 36px #6d153966;border:3px double #ffe69a;text-align:center;--mint:#ffd675}

@@ -43,6 +43,6 @@ function match(seed,options={},test){
   test?.decision(v,memory[p],trace,action,performance.now()-t,s)
   return play(rev,p,...action)
  }
- return {read:()=>Ball.view(s,0),play,auto,setShow:value=>s.show=value,...(test?{s,memory}:{})}
+ return {read:(id=0)=>Ball.view(s,s.ids.indexOf(id)),play,auto,setShow:value=>s.show=value,...(test?{s,memory}:{})}
 }
 if(typeof module!=='undefined')module.exports=match
