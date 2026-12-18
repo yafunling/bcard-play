@@ -69,6 +69,7 @@
     return '<li>'+(p?p.name+(i===me?'（你）':'')+'　'+(!p.online?'離線':!i?'房主':p.ready?'已準備':'準備中'):'空位 · 開局補電腦')+'</li>'
    }).join('')}</ol>
    <small>${!me?'至少兩位真人，全員準備後即可開局。':'準備後請等房主開局。'}</small>
+   <p>每次操作限 30 秒，最後 10 秒顯示倒數。</p>
    <footer><button id="leave-room">離開</button><button id="room-go" class="gold">${!me?'開始遊戲':players[me].ready?'已準備':'準備'}</button></footer>`
   $('share-url').value=invite()
   $('copy-room').onclick=async e=>{
@@ -123,6 +124,7 @@
   busy=cmd
   clearTimeout(poll)
   try{
+   const sent=performance.now()
    const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({cmd,token,code,round:state?.round,rev:state?.v?.rev,...extra}),signal:AbortSignal.timeout(8000)})
    const next=await response.json()
@@ -133,6 +135,7 @@
     entrance(false);error(next.error);return
    }
    if(!next.players){error(next.error||'無法進入房間');return}
+   RoomClock(next,sent)
    if(!state){
     code=next.code;token=next.token
     localStorage.setItem(key(),token)
